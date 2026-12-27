@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/news.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/network.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/mining.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/wallets.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/dapps.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/tokens.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/governance.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/development.html</loc></url>
-<url><loc>https://orpheuswell.github.io/solstice1-community-hub/community.html</loc></url>
+<url><loc>https://solstice1.net/</loc></url>
+<url><loc>https://solstice1.net/governance.html</loc></url>
+<url><loc>https://solstice1.net/recovery.html</loc></url>
+<url><loc>https://solstice1.net/node-update.html</loc></url>
+<url><loc>https://solstice1.net/development.html</loc></url>
+<url><loc>https://solstice1.net/community.html</loc></url>
+<url><loc>https://solstice1.net/network.html</loc></url>
+<url><loc>https://solstice1.net/wallets.html</loc></url>
+<url><loc>https://solstice1.net/dapps.html</loc></url>
+<url><loc>https://solstice1.net/tokens.html</loc></url>
+<url><loc>https://solstice1.net/mining.html</loc></url>
+<url><loc>https://solstice1.net/news.html</loc></url>
+<url><loc>https://solstice1.net/global-ideas.html</loc></url>
+<url><loc>https://solstice1.net/project-1404-cryptographic-security.html</loc></url>
+<url><loc>https://solstice1.net/community-ama-december-2026.html</loc></url>
 </urlset>
