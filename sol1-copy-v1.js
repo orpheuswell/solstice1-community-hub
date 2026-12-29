@@ -127,12 +127,13 @@
   }
   // Serialize the original report, including closed details, tables, links and commands.
   // Capture before generating copy controls so UI labels never enter the clipboard.
-  function reportText(section) {
+  function reportText(section, includeDetails=true) {
     const blocks=new Set(['ARTICLE','SECTION','DIV','P','H1','H2','H3','H4','H5','H6','UL','OL','TABLE','CAPTION','DETAILS','BLOCKQUOTE']);
     function read(node) {
       if (node.nodeType===3) return node.nodeValue.replace(/\s+/g,' ');
       if (node.nodeType!==1 || /^(BUTTON|SCRIPT|STYLE|SUMMARY)$/.test(node.tagName) || node.hidden || node.getAttribute('aria-hidden')==='true') return '';
       const tag=node.tagName;
+      if (!includeDetails && tag==='DETAILS') return '';
       if (tag==='BR') return '\n';
       if (tag==='PRE') return '\n'+node.textContent.trim()+'\n';
       if (tag==='TR') return '\n'+[...node.children].map(c=>read(c).trim()).join(' | ')+'\n';
@@ -154,9 +155,12 @@
     const value=reportText(report);
     const heading=report.querySelector('h3');
     if (value && heading) {
+      const summary=reportText(report,false)+'\n\nFull report: '+new URL('news.html#evidence-part-7',document.baseURI).href;
+      const brief=solo(buttonFor(summary,'Part 7 summary','Copy Part 7 summary'));
       const button=solo(buttonFor(value,'full Part 7 report','Copy full Part 7 report'));
+      brief.classList.add('sol1-copy-report');
       button.classList.add('sol1-copy-report');
-      heading.after(button);
+      heading.after(brief,button);
     }
   }
   const existing = [
