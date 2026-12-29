@@ -1,4 +1,4 @@
-/* SOL1 one-tap copy · public page values only · v1 */
+/* SOL1 one-tap copy · public page values only · v1.1 */
 (() => {
   'use strict';
   const root = document.querySelector('main');
@@ -6,6 +6,22 @@
   root.dataset.sol1CopyReady = 'true';
   const style = document.createElement('style');
   style.textContent = '.sol1-copy-btn{display:inline-flex;justify-content:center;align-items:center;vertical-align:middle;min-height:44px;min-width:48px;margin:3px 4px;padding:7px 10px;border:1px solid #08788a;border-radius:10px;background:#e1f7f3;color:#074c5b;font:700 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:none;max-width:100%}.sol1-copy-btn:hover{background:#c8eee8}.sol1-copy-btn:focus-visible{outline:3px solid #e73a9e;outline-offset:3px}.sol1-copy-value{overflow-wrap:anywhere;word-break:break-word}.sol1-copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin:8px 0;border:1px solid #a7d7d1;border-radius:12px;max-width:100%;min-width:0}.sol1-copy-row code{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;word-break:break-word}.sol1-copy-row .sol1-copy-btn{flex:0 0 auto}.sol1-copy-row strong{flex:1 0 100%}.sol1-copy-manual{display:block;max-width:100%;margin:5px 0;font-size:13px}.sol1-copy-manual textarea{display:block;width:100%;min-height:56px;font:inherit;box-sizing:border-box;border:1px solid #08788a;border-radius:8px;padding:6px}.sol1-copy-live{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}html[data-theme="dark"] .sol1-copy-btn{background:#12394a;border-color:#62bfc9;color:#b8f2ff}html[data-theme="dark"] .sol1-copy-btn:hover{background:#1b5264}html[data-theme="dark"] .sol1-copy-row{border-color:#31596b}html[data-theme="dark"] .sol1-copy-manual textarea{background:#0d3043;color:#e2f3fa}';
+  style.textContent += `
+.sol1-copy-pair{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;vertical-align:middle;white-space:normal;box-sizing:border-box}
+.sol1-copy-pair>.sol1-copy-value{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.sol1-copy-pair>.sol1-copy-btn{flex:0 0 105px;width:105px;min-width:105px;margin:0;box-sizing:border-box;padding:7px 5px}
+.sol1-copy-pair.sol1-copy-line{display:flex;width:100%;margin:8px 0;align-items:center}
+.sol1-copy-line>.sol1-copy-value{flex:1 1 0;min-width:0}
+.sol1-copy-line+br{display:none}
+.sol1-copy-pair:has(.sol1-copy-manual){flex-wrap:wrap}
+.sol1-copy-pair>.sol1-copy-manual{flex:1 0 100%;min-width:0}
+.sol1-copy-row{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px;align-items:center;box-sizing:border-box}
+.sol1-copy-row strong,.sol1-copy-row .sol1-copy-manual{grid-column:1/-1}
+.sol1-copy-row>.sol1-copy-btn{width:105px;min-width:105px;margin:0;padding:7px 5px}
+.sol1-copy-solo{display:flex;margin-inline-start:auto;margin-inline-end:0;max-width:100%}
+.sol1-copy-report{font-size:14px;padding:9px 14px;margin-block:8px 15px}
+@media(max-width:360px){.sol1-copy-pair>.sol1-copy-btn,.sol1-copy-row>.sol1-copy-btn{width:100px;min-width:100px;flex-basis:100px}.sol1-copy-row{grid-template-columns:minmax(0,1fr) 100px}.sol1-copy-pair{gap:6px}}
+`;
   document.head.append(style);
   const live = document.createElement('div');
   live.className = 'sol1-copy-live';
@@ -37,7 +53,7 @@
     const box = document.createElement('div');
     box.className = 'sol1-copy-manual';
     const caption = document.createElement('label');
-    caption.textContent = 'Clipboard unavailable. Select and copy this value:';
+    caption.textContent = 'Clipboard unavailable. Select this text and copy it manually:';
     const field = document.createElement('textarea');
     field.readOnly = true;
     field.value = value;
@@ -60,7 +76,7 @@
     }
     if (!ok) ok = legacyCopy(value);
     if (ok) {
-      button.textContent = 'Copied ✓';
+      button.textContent = 'Ready ✓';
       announce(label + ' copied.');
       timers.set(button,setTimeout(() => { button.textContent = original; },2200));
     } else {
@@ -74,6 +90,9 @@
     button.classList.add('sol1-copy-btn');
     button.type = 'button';
     button.setAttribute('aria-label','Copy '+label);
+    const originalText = button.textContent.trim();
+    button.textContent = /^Copy(?: link)?$/i.test(originalText) ? 'Tap & paste' :
+      originalText.replace(/^Copy /i,'Tap & paste ');
     const original = button.textContent.trim();
     button.addEventListener('click',e => {
       e.preventDefault();
@@ -87,6 +106,59 @@
     configure(button,value,label);
     return button;
   }
+  // Keep each value and its action together. Standalone values share one aligned right column.
+  function boundary(node, direction) {
+    while (node && node.nodeType===3 && !node.nodeValue.trim()) node=node[direction];
+    return !node || (node.nodeType===1 && node.tagName==='BR');
+  }
+  function pair(el, button, forceLine=false) {
+    const parent=el.parentElement;
+    if (parent.classList.contains('sol1-copy-row')) { el.classList.add('sol1-copy-value'); el.after(button); return; }
+    const line=forceLine || (boundary(el.previousSibling,'previousSibling') && boundary(el.nextSibling,'nextSibling'));
+    const wrap=document.createElement('span');
+    wrap.className='sol1-copy-pair'+(line?' sol1-copy-line':'');
+    el.classList.add('sol1-copy-value');
+    el.before(wrap);
+    wrap.append(el,button);
+  }
+  function solo(button) {
+    button.classList.add('sol1-copy-solo');
+    return button;
+  }
+  // Serialize the original report, including closed details, tables, links and commands.
+  // Capture before generating copy controls so UI labels never enter the clipboard.
+  function reportText(section) {
+    const blocks=new Set(['ARTICLE','SECTION','DIV','P','H1','H2','H3','H4','H5','H6','UL','OL','TABLE','CAPTION','DETAILS','BLOCKQUOTE']);
+    function read(node) {
+      if (node.nodeType===3) return node.nodeValue.replace(/\s+/g,' ');
+      if (node.nodeType!==1 || /^(BUTTON|SCRIPT|STYLE|SUMMARY)$/.test(node.tagName) || node.hidden || node.getAttribute('aria-hidden')==='true') return '';
+      const tag=node.tagName;
+      if (tag==='BR') return '\n';
+      if (tag==='PRE') return '\n'+node.textContent.trim()+'\n';
+      if (tag==='TR') return '\n'+[...node.children].map(c=>read(c).trim()).join(' | ')+'\n';
+      const inner=[...node.childNodes].map(read).join('');
+      if (tag==='A') {
+        const href=node.getAttribute('href');
+        try {
+          const url=new URL(href,document.baseURI).href;
+          if (publicURL(url) && inner.trim()!==url && inner.trim()!==href) return inner+' ('+url+')';
+        } catch (_) {}
+      }
+      if (tag==='LI') return '\n• '+inner.trim()+'\n';
+      return blocks.has(tag)?'\n'+inner.trim()+'\n':inner;
+    }
+    return read(section).replace(/[ \t]+\n/g,'\n').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  const report=root.querySelector('#evidence-part-7');
+  if (report) {
+    const value=reportText(report);
+    const heading=report.querySelector('h3');
+    if (value && heading) {
+      const button=solo(buttonFor(value,'full Part 7 report','Copy full Part 7 report'));
+      button.classList.add('sol1-copy-report');
+      heading.after(button);
+    }
+  }
   const existing = [
     ['copy-flash','flash-contract','contract address'],
     ['copy-bdagexplorer-rpc','bdagexplorer-rpc','RPC URL'],
@@ -99,6 +171,7 @@
       const value = el.tagName==='TEXTAREA' ? el.value : el.textContent;
       el.dataset.sol1CopyTarget='true';
       configure(b,value,label,true);
+      solo(b);
     }
   }
   function publicURL(value) {
@@ -122,7 +195,7 @@
   const canonical = document.querySelector('link[rel="canonical"]');
   const pageURL = canonical && canonical.getAttribute('href');
   if (publicURL(pageURL || '')) {
-    const pageButton=buttonFor(pageURL,'page link','Copy page link');
+    const pageButton=solo(buttonFor(pageURL,'page link','Copy page link'));
     const heading=root.querySelector('h1');
     if (heading) heading.after(pageButton); else root.prepend(pageButton);
   }
@@ -139,7 +212,7 @@
     if (el.tagName==='PRE') {
       const command = el.textContent;
       el.dataset.sol1CopyTarget='true';
-      el.before(buttonFor(command,'complete command','Copy command'));
+      el.before(solo(buttonFor(command,'complete command','Copy command')));
       continue;
     }
     if (el.closest('pre') || el.querySelector('a, code, strong, pre, button, [data-sol1-copy-target]')) continue;
@@ -151,14 +224,26 @@
       el.dataset.sol1CopyTarget='true';
       el.classList.add('sol1-copy-value');
       const content=raw || href;
-      el.after(buttonFor(content,labelFor(content),raw?'Copy':'Copy link'));
+      pair(el,buttonFor(content,labelFor(content),raw?'Copy':'Copy link'),el.parentElement.classList.contains('evidence-links'));
     } else if (el.tagName==='DD' && el.previousElementSibling && /^(Network name|Chain ID|Currency symbol)$/i.test(el.previousElementSibling.textContent.trim())) {
       el.dataset.sol1CopyTarget='true';
-      el.after(buttonFor(value,el.previousElementSibling.textContent.trim()));
+      const span=document.createElement('span');
+      span.textContent=value;
+      el.replaceChildren(span);
+      pair(span,buttonFor(value,el.previousElementSibling.textContent.trim()),true);
     } else if (!el.closest('a') && isValue(value)) {
       el.dataset.sol1CopyTarget='true';
       el.classList.add('sol1-copy-value');
-      el.after(buttonFor(value,labelFor(value)));
+      pair(el,buttonFor(value,labelFor(value)));
+    }
+  }
+  // Separator dots are unnecessary when the links are now separate aligned rows.
+  for (const group of root.querySelectorAll('.evidence-links')) {
+    for (const child of [...group.childNodes]) {
+      if (child.nodeType===3 && child.nodeValue.trim()==='·' &&
+          child.previousSibling?.nodeType===1 && child.nextSibling?.nodeType===1 &&
+          child.previousSibling.classList.contains('sol1-copy-line') &&
+          child.nextSibling.classList.contains('sol1-copy-line')) child.remove();
     }
   }
   // Values embedded in otherwise ordinary text, preserving every non-value character.
@@ -182,7 +267,13 @@
       span.className='sol1-copy-value';
       span.dataset.sol1CopyTarget='true';
       span.textContent=value;
-      fragment.append(span,buttonFor(value,labelFor(value)));
+      const wrap=document.createElement('span');
+      const before=original.slice(0,match.index).trim();
+      const after=original.slice(match.index+value.length).trim();
+      const line=!before && !after && boundary(node.previousSibling,'previousSibling') && boundary(node.nextSibling,'nextSibling');
+      wrap.className='sol1-copy-pair'+(line?' sol1-copy-line':'');
+      wrap.append(span,buttonFor(value,labelFor(value)));
+      fragment.append(wrap);
       start=match.index+value.length;
       count++;
     }
