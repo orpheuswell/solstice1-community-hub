@@ -1,4 +1,4 @@
-/* SOL1 one-tap copy · public page values only · v1.1 */
+/* SOL1 one-tap copy · public page values only · v1.2 */
 (() => {
   'use strict';
   const root = document.querySelector('main');
@@ -9,18 +9,21 @@
   style.textContent += `
 .sol1-copy-pair{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;vertical-align:middle;white-space:normal;box-sizing:border-box}
 .sol1-copy-pair>.sol1-copy-value{flex:1 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
-.sol1-copy-pair>.sol1-copy-btn{flex:0 0 105px;width:105px;min-width:105px;margin:0;box-sizing:border-box;padding:7px 5px}
+.sol1-copy-pair>.sol1-copy-btn{flex:0 0 48px;width:48px;min-width:48px;margin:0;box-sizing:border-box;padding:7px 5px}
 .sol1-copy-pair.sol1-copy-line{display:flex;width:100%;margin:8px 0;align-items:center}
 .sol1-copy-line>.sol1-copy-value{flex:1 1 0;min-width:0}
 .sol1-copy-line+br{display:none}
 .sol1-copy-pair:has(.sol1-copy-manual){flex-wrap:wrap}
 .sol1-copy-pair>.sol1-copy-manual{flex:1 0 100%;min-width:0}
-.sol1-copy-row{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px;align-items:center;box-sizing:border-box}
+.sol1-copy-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:center;box-sizing:border-box}
 .sol1-copy-row strong,.sol1-copy-row .sol1-copy-manual{grid-column:1/-1}
-.sol1-copy-row>.sol1-copy-btn{width:105px;min-width:105px;margin:0;padding:7px 5px}
+.sol1-copy-row>.sol1-copy-btn{width:48px;min-width:48px;margin:0;padding:7px 5px}
 .sol1-copy-solo{display:flex;margin-inline-start:auto;margin-inline-end:0;max-width:100%}
 .sol1-copy-report{font-size:14px;padding:9px 14px;margin-block:8px 15px}
-@media(max-width:360px){.sol1-copy-pair>.sol1-copy-btn,.sol1-copy-row>.sol1-copy-btn{width:100px;min-width:100px;flex-basis:100px}.sol1-copy-row{grid-template-columns:minmax(0,1fr) 100px}.sol1-copy-pair{gap:6px}}
+.sol1-copy-btn{gap:8px}
+.sol1-copy-icon{display:block;flex:0 0 19px;width:19px;height:19px;pointer-events:none}
+.sol1-copy-icon-text{min-width:0;white-space:normal;text-align:left}
+@media(max-width:360px){.sol1-copy-pair>.sol1-copy-btn,.sol1-copy-row>.sol1-copy-btn{width:48px;min-width:48px;flex-basis:48px}.sol1-copy-row{grid-template-columns:minmax(0,1fr) 48px}.sol1-copy-pair{gap:6px}}
 `;
   document.head.append(style);
   const live = document.createElement('div');
@@ -67,6 +70,37 @@
     field.setSelectionRange(0, field.value.length);
     announce('Clipboard unavailable. Value selected for manual copying.');
   }
+  // Overlapping squares indicate a clipboard action. A checkmark confirms success.
+  function drawIcon(button, caption, done=false) {
+    const ns='http://www.w3.org/2000/svg';
+    const icon=document.createElementNS(ns,'svg');
+    icon.setAttribute('class','sol1-copy-icon');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('fill','none');
+    icon.setAttribute('stroke','currentColor');
+    icon.setAttribute('stroke-width','1.8');
+    icon.setAttribute('stroke-linecap','round');
+    icon.setAttribute('stroke-linejoin','round');
+    icon.setAttribute('aria-hidden','true');
+    icon.setAttribute('focusable','false');
+    function path(d) {
+      const e=document.createElementNS(ns,'path'); e.setAttribute('d',d); icon.append(e);
+    }
+    if (done) path('M5 12l4 4L19 6');
+    else {
+      const rect=document.createElementNS(ns,'rect');
+      for (const [k,v] of Object.entries({x:8,y:8,width:12,height:12,rx:2})) rect.setAttribute(k,String(v));
+      icon.append(rect);
+      path('M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2');
+    }
+    button.replaceChildren(icon);
+    if (caption) {
+      const t=document.createElement('span');
+      t.className='sol1-copy-icon-text';
+      t.textContent=caption;
+      button.append(t);
+    }
+  }
   async function copy(button, value, label, original) {
     if (fallback) { fallback.remove(); fallback = null; }
     if (timers.has(button)) clearTimeout(timers.get(button));
@@ -76,11 +110,11 @@
     }
     if (!ok) ok = legacyCopy(value);
     if (ok) {
-      button.textContent = 'Ready ✓';
+      drawIcon(button,original,true);
       announce(label + ' copied.');
-      timers.set(button,setTimeout(() => { button.textContent = original; },2200));
+      timers.set(button,setTimeout(() => { drawIcon(button,original); },2200));
     } else {
-      button.textContent = original;
+      drawIcon(button,original);
       manualCopy(button,value);
     }
   }
@@ -91,9 +125,10 @@
     button.type = 'button';
     button.setAttribute('aria-label','Copy '+label);
     const originalText = button.textContent.trim();
-    button.textContent = /^Copy(?: link)?$/i.test(originalText) ? 'Tap & paste' :
-      originalText.replace(/^Copy /i,'Tap & paste ');
-    const original = button.textContent.trim();
+    const original = /^Copy(?: link)?$/i.test(originalText) ? '' :
+      originalText.replace(/^Copy /i,'').replace(/^full /,'Full ');
+    button.title='Copy '+label;
+    drawIcon(button,original);
     button.addEventListener('click',e => {
       e.preventDefault();
       if (existing) e.stopImmediatePropagation();
