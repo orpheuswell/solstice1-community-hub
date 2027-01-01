@@ -1,0 +1,41 @@
+#sol1-live-ecosystem{--live-amber:#ffd48c;--live-danger:#ffadab}
+:root[data-theme=day] #sol1-live-ecosystem{--live-amber:#815000;--live-danger:#a32c31}
+#sol1-live-ecosystem .live-note{font-size:.77rem;letter-spacing:.06em;font-weight:750;color:var(--gold);margin:0 0 12px}
+#sol1-live-ecosystem .live-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#sol1-live-ecosystem .panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 35px var(--shadow)}
+#sol1-live-ecosystem .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#sol1-live-ecosystem .panel h2{font-size:1.65rem;margin:0 0 10px}
+#sol1-live-ecosystem .eyebrow{font-size:.78rem;margin:0 0 5px}
+#sol1-live-ecosystem .muted{color:var(--muted);font-size:.91rem;margin:8px 0}
+#sol1-live-ecosystem a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+#sol1-live-ecosystem .time{font-size:.85rem;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}
+#sol1-live-ecosystem .badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:.76rem;font-weight:750;background:var(--surface2);max-width:47%;text-align:center;line-height:1.35}
+#sol1-live-ecosystem .badge.fresh,#sol1-live-ecosystem .rpc-state.ok{color:var(--accent)}
+#sol1-live-ecosystem .badge.stale,#sol1-live-ecosystem .rpc-state.behind,#sol1-live-ecosystem .rpc-state.browser{color:var(--live-amber)}
+#sol1-live-ecosystem .badge.error,#sol1-live-ecosystem .rpc-state.offline{color:var(--live-danger)}
+#sol1-live-ecosystem .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+#sol1-live-ecosystem .live-stat{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}
+#sol1-live-ecosystem .live-stat strong{display:block;font-size:1.65rem;line-height:1.15;color:var(--gold)}
+#sol1-live-ecosystem .live-stat span{display:block;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+#sol1-live-ecosystem .controls{display:flex;align-items:center;gap:10px;margin:16px 0 10px}
+#sol1-live-ecosystem .controls label{font-weight:650}
+#sol1-live-ecosystem select,#sol1-live-ecosystem #sol1-live-more{font:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--line);padding:8px 12px;border-radius:8px;min-height:44px;max-width:100%;cursor:pointer}
+#sol1-live-ecosystem select{flex:1;min-width:0}
+#sol1-live-ecosystem summary{cursor:pointer;color:var(--accent);font-weight:750;padding:12px 0}
+#sol1-live-ecosystem :is(button,select,summary,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#sol1-live-ecosystem #sol1-live-refresh:disabled{opacity:.65;cursor:wait}
+#sol1-live-ecosystem .rpc-row,#sol1-live-ecosystem .update-row{border-top:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}
+#sol1-live-ecosystem .rpc-main{display:flex;justify-content:space-between;gap:6px 12px;align-items:start;flex-wrap:wrap}
+#sol1-live-ecosystem .rpc-name{font-weight:700;min-width:0}
+#sol1-live-ecosystem .rpc-state{font-size:.8rem;font-weight:750;max-width:100%}
+#sol1-live-ecosystem .rpc-url,#sol1-live-ecosystem .rpc-meta{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+#sol1-live-ecosystem .stale-content{opacity:.65}
+#sol1-live-ecosystem .update-top{font-size:.77rem;font-weight:750;color:var(--gold)}
+#sol1-live-ecosystem .update-row h3{font-size:1.1rem;margin:7px 0}
+#sol1-live-ecosystem .update-row p{font-size:.92rem;margin:0 0 7px;color:var(--muted)}
+#sol1-live-ecosystem .update-row a{font-size:.87rem}
+#sol1-live-ecosystem .warning{margin:16px 0 0;padding:16px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:var(--surface2);color:var(--muted);font-size:.9rem}
+#sol1-live-ecosystem .warning strong{color:var(--text)}
+#sol1-live-ecosystem .small{font-size:.8rem}
+#sol1-live-ecosystem .empty{padding:10px 0;color:var(--muted)}
+@media(max-width:760px){#sol1-live-ecosystem .live-layout{grid-template-columns:1fr}#sol1-live-ecosystem .panel{padding:17px}#sol1-live-ecosystem .panel h2{font-size:1.4rem}#sol1-live-ecosystem #sol1-live-refresh{margin-top:12px}}
