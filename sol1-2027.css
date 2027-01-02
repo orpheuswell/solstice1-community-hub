@@ -9,6 +9,7 @@ body a:focus-visible,body button:focus-visible,body summary:focus-visible,body i
 .p-headerrow{max-width:1240px;margin:auto;padding:0 30px;min-height:82px;display:flex;align-items:center;gap:20px}
 .p-brand{display:flex;gap:11px;align-items:center;text-decoration:none!important;flex-shrink:0;color:var(--p-text)!important}
 .p-brand svg{width:43px;height:43px;flex:none;color:var(--p-gold)}
+.p-brand svg.sun{background:url("sol1-sunburst.webp") center/contain no-repeat;border-radius:50%}.p-brand svg.sun>*{display:none}
 .p-brand strong{display:block;font-size:19px;font-weight:800;letter-spacing:.13em;line-height:1.1}.p-brand small{display:block;color:var(--p-muted);font-size:12px;letter-spacing:.025em}
 .p-nav{margin-left:auto;display:flex;gap:18px;align-items:center}
 .p-nav a{font-size:14px;font-weight:650;color:var(--p-muted)!important;text-decoration:none;white-space:nowrap}.p-nav a:hover,.p-nav a[aria-current]{color:var(--p-accent)!important}
